@@ -1,5 +1,9 @@
 pipeline{
 	agent any 
+	
+	tools {
+        maven 'Maven-3.10.2'
+    }
 	stages{
 		stage('Checkout'){
 			steps{
