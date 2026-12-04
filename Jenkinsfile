@@ -25,6 +25,8 @@ pipeline{
 		stage('Package'){
 		steps{
 			bat 'mvn package'
+			archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+
 		}
 		}
 	}
