@@ -32,7 +32,7 @@ pipeline{
 	}
 	post {
 		success{
-			echo "Build successful!"
+			echo "echo 'Build completed successfully - Artifact archived!'!"
 		}
 		failure{
 			echo "build failed check the console output"
