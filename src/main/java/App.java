@@ -7,7 +7,7 @@ public class App {
 	        System.out.println("Hello DevOps!");
 
 	        System.out.println("Git and Jenkins Integration");
-	        System.out.println("Testing Jenkins automatic trigger2");
+	        System.out.println("Testing Jenkins automatic");
 	    }
 
 	    public static int add(int a, int b) {
