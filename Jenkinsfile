@@ -29,6 +29,11 @@ pipeline{
 
 		}
 		}
+	stage('Build Docker Image') {
+    steps {
+        bat 'docker build -t my-java-app:1.0 .'
+    }
+}
 	}
 	post {
 		success{
