@@ -31,7 +31,7 @@ pipeline{
 		}
 	stage('Build Docker Image') {
     steps {
-        bat '"C:\Program Files\Docker\Docker\resources\bin\\Docker.exe -t my-java-app:1.0 .'
+        bat '\"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" build -t my-java-app:1.0 .'
     }
 }
 	}
