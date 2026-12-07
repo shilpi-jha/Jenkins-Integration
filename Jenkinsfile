@@ -29,11 +29,33 @@ pipeline{
 
 		}
 		}
-	stage('Build Docker Image') {
+
+stage('Build and Push Docker Image') {
     steps {
-        bat '\"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" build -t my-java-app:1.0 .'
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-credentials',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_PASS'
+        )]) {
+            script {
+                try {
+                    bat '''
+                        @echo off
+
+                        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t %DOCKER_USER%/my-java-app:%BUILD_NUMBER% .
+
+                        echo %DOCKER_PASS% | "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" login --username %DOCKER_USER% --password-stdin
+
+                        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" push %DOCKER_USER%/my-java-app:%BUILD_NUMBER%
+                    '''
+                } finally {
+                    bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" logout'
+                }
+            }
+        }
     }
 }
+
 	}
 	post {
 		success{
