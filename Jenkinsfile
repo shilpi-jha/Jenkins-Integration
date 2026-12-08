@@ -37,9 +37,10 @@ stage('Build and Push Docker Image') {
             credentialsId: 'Dockerhubcredentials',
             usernameVariable: 'DOCKER_USER',
             passwordVariable: 'DOCKER_PASS'
-        )]) {
-        echo "Docker Hub username received by Jenkins: ${DOCKER_USER}" }
+        )]) 
+         
         {
+			echo "Docker Hub username received by Jenkins: ${DOCKER_USER}"
             script {
                 try {
                     bat '''
