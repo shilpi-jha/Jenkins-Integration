@@ -48,8 +48,9 @@ stage('Build and Push Docker Image') {
 
                         "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t %DOCKER_USER%/my-java-app:%BUILD_NUMBER% .
 
-                        echo %DOCKER_PASS% | "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" login --username %DOCKER_USER% --password-stdin
-
+@echo off
+powershell -NoProfile -Command "$env:DOCKER_PASS | & 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' login --username $env:DOCKER_USER --password-stdin"
+if errorlevel 1 exit /b 1
                         "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" push %DOCKER_USER%/my-java-app:%BUILD_NUMBER%
                     '''
                 } finally {
