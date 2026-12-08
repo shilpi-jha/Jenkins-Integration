@@ -32,12 +32,14 @@ pipeline{
 
 stage('Build and Push Docker Image') {
     steps {
-		echo "Docker Hub username received by Jenkins: ${DOCKER_USER}"
+		
         withCredentials([usernamePassword(
             credentialsId: 'Dockerhubcredentials',
             usernameVariable: 'DOCKER_USER',
             passwordVariable: 'DOCKER_PASS'
         )]) {
+        echo "Docker Hub username received by Jenkins: ${DOCKER_USER}" }
+        {
             script {
                 try {
                     bat '''
